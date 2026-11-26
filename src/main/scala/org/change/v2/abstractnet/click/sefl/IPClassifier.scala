@@ -47,7 +47,7 @@ class IPClassifier(name: String,
   private def singleValueConditionToConstraint(condition: String): Instruction = condition match {
     case IPClassifier.color(v) => ConstrainNamedSymbol(Paint.COLOR, :==:(ConstantValue(v.toInt)))
 
-    case IPClassifier.ipProto(v) => ConstrainRaw(IPVersion, :==:(ConstantValue(v.toInt)))
+    case IPClassifier.ipProto(v) => ConstrainRaw(Proto, :==:(ConstantValue(v.toInt)))
 
     case IPClassifier.srcHostAddr(ip) => ConstrainRaw(IPSrc, :==:(ConstantValue(ipToNumber(ip))))
     case IPClassifier.dstHostAddr(ip) => ConstrainRaw(IPDst, :==:(ConstantValue(ipToNumber(ip))))

@@ -80,6 +80,11 @@ package object  canonicalnames {
   val TCPProto = 6
   val IPIPProto = 94
   val ESPProto = 50
+  // RFC 2003 IP in IP (IPv4 header directly inside IPv4, e.g. IPsec tunnel mode).
+  // IPIPProto above is 94, the older "IP-within-IP" number kept for IPDecap.
+  val IPinIPProto = 4
+  // RFC 3378 EtherIP
+  val EtherIPProto = 97
 
   //IPSEC ESP Header offsets
   val ESPSPIOffset = 0
@@ -91,6 +96,14 @@ package object  canonicalnames {
   val ESPPadLength = EndTag - ESPPadLengthOffset
   val ESPNextProtoOffset = -8
   val ESPNextProto = EndTag - ESPNextProtoOffset
+
+  //EtherIP header offsets (RFC 3378): 4-bit version (= 3) and 12 reserved bits
+  val EtherIPVersionOffset = 0
+  val EtherIPVersion = L4Tag + EtherIPVersionOffset
+  val EtherIPReservedOffset = 4
+  val EtherIPReserved = L4Tag + EtherIPReservedOffset
+  val EtherIPHeaderVersion = 3
+  val EtherIPHeaderLength = 16
 
   //UDP header offsets
   val UDPSrcOffset = 0

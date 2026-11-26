@@ -26,6 +26,8 @@ object BuilderFactory {
     case "IPRewriter" => IPRewriter.getBuilder(nameValue)
     case "IPEncap" => IPEncap.getBuilder(nameValue)
     case "IPDecap" => IPDecap.getBuilder(nameValue)
+    case "EtherIPEncap" => EtherIPEncap.getBuilder(nameValue)
+    case "EtherIPDecap" => EtherIPDecap.getBuilder(nameValue)
     case "ICMPPingSource" => ICMPPingSource.getBuilder(nameValue)
     case "ICMPPingResponder" => ICMPPingResponder.getBuilder(nameValue)
     case "IPsecESPEncap" => IPsecESPEncap.getBuilder(nameValue)
@@ -71,6 +73,8 @@ object BuilderFactory {
     case "IPRewriter"  => IPRewriter.getBuilder
     case "IPEncap" => IPEncap.getBuilder
     case "IPDecap" => IPDecap.getBuilder
+    case "EtherIPEncap" => EtherIPEncap.getBuilder
+    case "EtherIPDecap" => EtherIPDecap.getBuilder
     case "IPsecESPEncap" => IPsecESPEncap.getBuilder
     case "IPsecESPDecap" => IPsecESPDecap.getBuilder
     case "ICMPPingSource" => ICMPPingSource.getBuilder

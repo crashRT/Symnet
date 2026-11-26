@@ -38,7 +38,15 @@ class IPDecap(name: String,
       Deallocate(IPLength, 16),
       If(Constrain("t",:==:(ConstantValue(94))),
         CreateTag("L3",L3Tag+160),
-        DestroyTag("L3")
+        // IP in IP (proto 4, e.g. IPsec tunnel mode): the inner packet is a
+        // whole IPv4 packet, so both L3 and L4 point into it again.
+        If(Constrain("t",:==:(ConstantValue(IPinIPProto))),
+          InstructionBlock(
+            CreateTag("L3",L3Tag+160),
+            CreateTag("L4",L3Tag+160)
+          ),
+          DestroyTag("L3")
+        )
       ),
       Deallocate("t"),
       Deallocate("t1"),
